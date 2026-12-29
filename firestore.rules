@@ -1,0 +1,548 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — رشفة | RASHFA Coffee Storefront
+// ===============================================================
+//
+// Authentication Model / نموذج المصادقة:
+//   - Firebase Authentication (Email/Password) is used exclusively for the
+//     store owner/admin account provisioned manually in the Firebase Console.
+//   - IMPORTANT (AR/EN): Public sign-up MUST remain disabled in Firebase
+//     Console (Authentication -> Settings -> User actions) so that only the
+//     store admin holds credentials (`request.auth != null`). If multiple auth
+//     users or customer accounts are ever enabled in the future, tighten
+//     `isAdmin()` to check a custom claim (`request.auth.token.admin == true`)
+//     or a verified admin email allowlist.
+//   - ملاحظة أمنية: يجب إبقاء تسجيل الحسابات العامة معطّلاً في Firebase Console
+//     بحيث يكون حساب مالك المتجر فقط هو المصادق عليه. في حال تفعيل حسابات
+//     متعددة مستقبلاً، يجب تقييد دالة isAdmin() باستخدام Custom Claims أو
+//     قائمة بريد إلكتروني مسموح بها للمشرفين.
+//
+// Collection: settings
+// Document ID: store (settings/store)
+// Access: Public read; authenticated admin create/update/delete.
+// Fields:
+//   - brandMain: string (required, 1..60 chars) - Arabic/primary brand name
+//   - brandSub: string (required, 0..60 chars) - English/secondary brand name
+//   - whatsappNumber: string (required, 0..30 chars, digits/+/-/spaces) - Store WhatsApp number
+//   - heroLine1: string (required, 1..120 chars) - Hero headline line 1
+//   - heroLine2: string (required, 0..120 chars) - Hero headline line 2
+//   - heroSubtitle: string (required, 0..400 chars) - Hero subtitle copy
+//   - currency: string (optional, 0..20 chars) - Currency display label
+//   - deliveryFee: number (optional, 0..10000) - Delivery fee
+//   - announcement: string (optional, 0..240 chars) - Optional banner text
+//   - workingHours: string (optional, 0..120 chars) - Store working hours
+//   - storeAddress: string (optional, 0..250 chars) - Store location text
+//   - instagram: string (optional, 0..150 chars) - Instagram handle/URL
+//   - tiktok: string (optional, 0..150 chars) - TikTok handle/URL
+//   - snapchat: string (optional, 0..150 chars) - Snapchat handle/URL
+//   - updatedAt: timestamp | string (optional, <= 64 chars) - Last update time
+//   - updatedAtMs: number (optional, >= 0) - Last update epoch ms
+//
+// Collection: drinks
+// Document ID: auto-generated or slug ({drinkId})
+// Access: Public read; authenticated admin create/update/delete.
+// Fields:
+//   - name: string (required, 1..120 chars) - Drink display name
+//   - desc: string (required, 0..500 chars) - Drink description
+//   - price: number (required, > 0 && <= 100000) - Current selling price
+//   - oldPrice: number | null (optional, >= 0 && <= 100000) - Original price before discount
+//   - available: bool (required) - Whether drink is currently in stock
+//   - nameEn / enName: string (optional, 0..120 chars) - Optional English name
+//   - subtitle: string (optional, 0..500 chars) - Optional hero/card subtitle
+//   - notes: string (optional, 0..250 chars) - Tasting notes
+//   - category: string (optional, 0..60 chars) - Drink category
+//   - tag: string (optional, 0..50 chars) - Marketing tag
+//   - badge: string (optional, 0..50 chars) - Badge label
+//   - asset: string (optional, 0..60 chars) - Preset asset key (e.g. 'caramel_frappe', 'iced_latte')
+//   - customImage: string (optional, 0..200000 chars) - "", https://..., or compressed data:image/(webp|jpeg|png);base64,...
+//   - titleLines: list (optional, 0..3 items, each string <= 80 chars) - Hero headline lines
+//   - image: string (optional, 0..500 chars, safe URL or relative asset path)
+//   - img: string (optional, 0..500 chars, safe URL or relative asset path)
+//   - imageUrl: string (optional, 0..500 chars, safe URL or relative asset path)
+//   - accent: string (optional, 0..40 chars) - Card accent color/token
+//   - rating: number | null (optional, 0..5) - Drink rating
+//   - featured: bool (optional) - Featured on homepage
+//   - sortOrder: number (optional, 0..10000) - Display order
+//   - order: number (optional, 0..10000) - Alternate display order
+//   - calories: number | string (optional, <= 30 chars or 0..10000)
+//   - size: string (optional, 0..60 chars) - Serving size label
+//   - sizes: list (optional, <= 10 items, validated entries) - Available sizes
+//   - id: string (optional, 0..100 chars) - Client-side identifier
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - createdAtMs: number (optional, >= 0, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//   - updatedAtMs: number (optional, >= 0)
+//
+// Collection: offers
+// Document ID: auto-generated or slug ({offerId})
+// Access: Public read; authenticated admin create/update/delete.
+// Fields:
+//   - title: string (required, 1..120 chars) - Offer title
+//   - desc: string (required, 0..500 chars) - Offer description
+//   - badge: string (optional, 0..60 chars) - Promotional badge text
+//   - priceTag: string (optional, 0..60 chars) - Promotional price display
+//   - couponCode: string (optional, 0..40 chars) - Associated coupon code
+//   - active: bool (required) - Whether offer is currently active
+//   - image: string (optional, 0..500 chars, safe URL or relative asset path)
+//   - sortOrder: number (optional, 0..10000) - Display order
+//   - order: number (optional, 0..10000) - Alternate display order
+//   - id: string (optional, 0..100 chars)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - createdAtMs: number (optional, >= 0, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//   - updatedAtMs: number (optional, >= 0)
+//
+// Collection: coupons
+// Document ID: auto-generated or code ({couponId})
+// Access: Public read; authenticated admin create/update/delete.
+// Fields:
+//   - code: string (required, 1..40 chars) - Coupon code
+//   - type: string (required, enum: 'percent' | 'fixed') - Discount type
+//   - value: number (required, > 0; <= 100 if 'percent', <= 100000 if 'fixed')
+//   - minOrder: number (required, >= 0 && <= 100000) - Minimum order amount
+//   - active: bool (required) - Whether coupon is active
+//   - desc: string (optional, 0..240 chars) - Coupon description
+//   - label: string (optional, 0..80 chars) - Display label
+//   - maxDiscount: number | null (optional, >= 0 && <= 100000)
+//   - maxUses: number | null (optional, >= 0 && <= 1000000)
+//   - usageCount: number (optional, >= 0 && <= 1000000)
+//   - expiresAt: timestamp | string | null (optional, <= 64 chars)
+//   - id: string (optional, 0..100 chars)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - createdAtMs: number (optional, >= 0, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//   - updatedAtMs: number (optional, >= 0)
+//
+// Collection: orders (CONTAINS CUSTOMER PII — ADMIN READ/UPDATE/DELETE ONLY)
+// Document ID: auto-generated or orderId ({orderId})
+// Access:
+//   - Create: Public (unauthenticated or authenticated visitors), strictly validated.
+//   - Read, Update, Delete: Authenticated admin ONLY (zero customer PII exposure).
+// Fields (strictly enforced via hasOnly on create):
+//   - orderId: string (required, 1..64 chars, immutable) - Human/system order ID
+//   - customer: string (required, non-empty trimmed, 1..120 chars) - Customer name
+//   - phone: string (required, 0..30 chars) - Customer phone
+//   - address: string (required, 0..250 chars) - Delivery address
+//   - items: list (required, 1..50 items) - Ordered items
+//   - subtotal: number (required, >= 0 && <= 1000000) - Subtotal before discount
+//   - discount: number (required, >= 0 && <= 1000000) - Applied discount amount
+//   - couponCode: string (required, 0..40 chars) - Applied coupon code (or "")
+//   - total: number (required, >= 0 && <= 1000000, <= subtotal) - Final payable total
+//   - status: string (required; MUST be 'جديد' on create; valid enum on admin update)
+//   - createdAt: string (required, 1..64 chars, immutable) - Formatted/ISO creation date
+//   - createdAtMs: number (required, >= 0 && <= 9999999999999, immutable) - Epoch ms
+//   - updatedAt: timestamp | string (optional, admin update only)
+//   - updatedAtMs: number (optional, >= 0, admin update only)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Store admin check:
+    // Single-admin console-provisioned Email/Password model (public sign-up disabled).
+    // Blocks anonymous auth as defense-in-depth if ever enabled accidentally.
+    // To scale to multi-user auth, replace with:
+    //   isAuthenticated() && request.auth.token.admin == true
+    // or a verified admin email allowlist.
+    // ملاحظة: يعتمد على تعطيل التسجيل العام في Firebase Console؛ في حال تفعيل
+    // مستخدمين آخرين يجب إضافة التحقق عبر Custom Claims أو قائمة بريد المشرفين.
+    function isAdmin() {
+      return isAuthenticated() &&
+             (!('firebase' in request.auth.token) ||
+              !('sign_in_provider' in request.auth.token.firebase) ||
+              request.auth.token.firebase.sign_in_provider != 'anonymous');
+    }
+
+    // Ownership helpers (standard library)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Schema & immutability helpers
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isOptionalImmutableUnchanged(field) {
+      return !(field in resource.data) ||
+             (field in request.resource.data && request.resource.data[field] == resource.data[field]);
+    }
+
+    // Strict CEL type & bounds helpers
+    function isNum(val) {
+      return val is int || val is float;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    function isNonEmptyTrimmedString(val, maxLen) {
+      return val is string &&
+             val.size() <= maxLen &&
+             val.trim().size() > 0;
+    }
+
+    function isOptionalBoundedString(data, field, maxLen) {
+      return !(field in data) ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptionalNumInRange(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             (isNum(data[field]) && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isOptionalNullableNumInRange(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             data[field] == null ||
+             (isNum(data[field]) && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isOptionalTimestampOrString(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             data[field] is timestamp ||
+             (data[field] is string && data[field].size() <= 64);
+    }
+
+    function isSafeImagePath(val) {
+      return val is string &&
+             val.size() <= 500 &&
+             !val.matches(".*\\.\\..*") &&
+             (val.size() == 0 ||
+              val.matches("^https://.*") ||
+              val.matches("^http://.*") ||
+              val.matches("^\\.?/?[a-zA-Z0-9_\\-./]+$"));
+    }
+
+    function isOptionalSafeImagePath(data, field) {
+      return !(field in data) || isSafeImagePath(data[field]);
+    }
+
+    function isValidPhoneString(val, maxLen) {
+      return val is string &&
+             val.size() <= maxLen &&
+             (val.size() == 0 || val.matches("^[0-9+\\-\\s()]{5,30}$"));
+    }
+
+    function isValidOrderItem(item) {
+      return (item is map && item.keys().size() > 0 && item.keys().size() <= 15) ||
+             (item is string && item.size() > 0 && item.size() <= 200);
+    }
+
+    function isValidSizeEntry(entry) {
+      return (entry is string && entry.size() > 0 && entry.size() <= 60) ||
+             (entry is map && entry.keys().size() > 0 && entry.keys().size() <= 8);
+    }
+
+    function isValidCustomImage(val) {
+      return val is string &&
+             val.size() <= 200000 &&
+             (val.size() == 0 ||
+              val.matches("^https://.*") ||
+              val.matches("^data:image/(webp|jpeg|png);base64,.*"));
+    }
+
+    function isOptionalCustomImage(data, field) {
+      return !(field in data) || isValidCustomImage(data[field]);
+    }
+
+    function isValidTitleLines(listVal) {
+      return listVal is list &&
+             listVal.size() <= 3 &&
+             (listVal.size() < 1 || isBoundedString(listVal[0], 0, 80)) &&
+             (listVal.size() < 2 || isBoundedString(listVal[1], 0, 80)) &&
+             (listVal.size() < 3 || isBoundedString(listVal[2], 0, 80));
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update)
+    // ===============================================================
+
+    function isValidStoreSettings(data) {
+      return hasRequiredFields([
+               'brandMain', 'brandSub', 'whatsappNumber',
+               'heroLine1', 'heroLine2', 'heroSubtitle'
+             ]) &&
+             hasOnlyAllowedFields([
+               'brandMain', 'brandSub', 'whatsappNumber',
+               'heroLine1', 'heroLine2', 'heroSubtitle',
+               'currency', 'deliveryFee', 'announcement',
+               'workingHours', 'storeAddress',
+               'instagram', 'tiktok', 'snapchat',
+               'updatedAt', 'updatedAtMs'
+             ]) &&
+             isNonEmptyTrimmedString(data.brandMain, 60) &&
+             isBoundedString(data.brandSub, 0, 60) &&
+             isValidPhoneString(data.whatsappNumber, 30) &&
+             isNonEmptyTrimmedString(data.heroLine1, 120) &&
+             isBoundedString(data.heroLine2, 0, 120) &&
+             isBoundedString(data.heroSubtitle, 0, 400) &&
+             isOptionalBoundedString(data, 'currency', 20) &&
+             isOptionalNumInRange(data, 'deliveryFee', 0, 10000) &&
+             isOptionalBoundedString(data, 'announcement', 240) &&
+             isOptionalBoundedString(data, 'workingHours', 120) &&
+             isOptionalBoundedString(data, 'storeAddress', 250) &&
+             isOptionalBoundedString(data, 'instagram', 150) &&
+             isOptionalBoundedString(data, 'tiktok', 150) &&
+             isOptionalBoundedString(data, 'snapchat', 150) &&
+             isOptionalTimestampOrString(data, 'updatedAt') &&
+             isOptionalNumInRange(data, 'updatedAtMs', 0, 9999999999999);
+    }
+
+    function isValidDrink(data) {
+      return hasRequiredFields(['name', 'desc', 'price', 'available']) &&
+             hasOnlyAllowedFields([
+               'id', 'name', 'nameEn', 'enName', 'subtitle', 'desc', 'notes',
+               'price', 'oldPrice', 'available', 'category', 'tag', 'badge',
+               'asset', 'customImage', 'titleLines',
+               'image', 'img', 'imageUrl', 'accent', 'rating', 'featured',
+               'sortOrder', 'order', 'calories', 'size', 'sizes',
+               'createdAt', 'createdAtMs', 'updatedAt', 'updatedAtMs'
+             ]) &&
+             isOptionalBoundedString(data, 'id', 100) &&
+             isNonEmptyTrimmedString(data.name, 120) &&
+             isOptionalBoundedString(data, 'nameEn', 120) &&
+             isOptionalBoundedString(data, 'enName', 120) &&
+             isOptionalBoundedString(data, 'subtitle', 500) &&
+             isBoundedString(data.desc, 0, 500) &&
+             isOptionalBoundedString(data, 'notes', 250) &&
+             isNum(data.price) && data.price > 0 && data.price <= 100000 &&
+             isOptionalNullableNumInRange(data, 'oldPrice', 0, 100000) &&
+             data.available is bool &&
+             isOptionalBoundedString(data, 'category', 60) &&
+             isOptionalBoundedString(data, 'tag', 50) &&
+             isOptionalBoundedString(data, 'badge', 50) &&
+             isOptionalBoundedString(data, 'asset', 60) &&
+             isOptionalCustomImage(data, 'customImage') &&
+             (!('titleLines' in data) || isValidTitleLines(data.titleLines)) &&
+             isOptionalSafeImagePath(data, 'image') &&
+             isOptionalSafeImagePath(data, 'img') &&
+             isOptionalSafeImagePath(data, 'imageUrl') &&
+             isOptionalBoundedString(data, 'accent', 40) &&
+             isOptionalNullableNumInRange(data, 'rating', 0, 5) &&
+             isOptionalBool(data, 'featured') &&
+             isOptionalNumInRange(data, 'sortOrder', 0, 10000) &&
+             isOptionalNumInRange(data, 'order', 0, 10000) &&
+             (!('calories' in data) ||
+              data.calories == null ||
+              (isNum(data.calories) && data.calories >= 0 && data.calories <= 10000) ||
+              isBoundedString(data.calories, 0, 30)) &&
+             isOptionalBoundedString(data, 'size', 60) &&
+             (!('sizes' in data) ||
+              (data.sizes is list && data.sizes.size() <= 10 &&
+               (data.sizes.size() == 0 ||
+                (isValidSizeEntry(data.sizes[0]) &&
+                 isValidSizeEntry(data.sizes[data.sizes.size() - 1]))))) &&
+             isOptionalTimestampOrString(data, 'createdAt') &&
+             isOptionalNumInRange(data, 'createdAtMs', 0, 9999999999999) &&
+             isOptionalTimestampOrString(data, 'updatedAt') &&
+             isOptionalNumInRange(data, 'updatedAtMs', 0, 9999999999999);
+    }
+
+    function isValidOffer(data) {
+      return hasRequiredFields(['title', 'desc', 'active']) &&
+             hasOnlyAllowedFields([
+               'id', 'title', 'desc', 'badge', 'priceTag', 'couponCode',
+               'active', 'image', 'sortOrder', 'order',
+               'createdAt', 'createdAtMs', 'updatedAt', 'updatedAtMs'
+             ]) &&
+             isOptionalBoundedString(data, 'id', 100) &&
+             isNonEmptyTrimmedString(data.title, 120) &&
+             isBoundedString(data.desc, 0, 500) &&
+             isOptionalBoundedString(data, 'badge', 60) &&
+             isOptionalBoundedString(data, 'priceTag', 60) &&
+             isOptionalBoundedString(data, 'couponCode', 40) &&
+             data.active is bool &&
+             isOptionalSafeImagePath(data, 'image') &&
+             isOptionalNumInRange(data, 'sortOrder', 0, 10000) &&
+             isOptionalNumInRange(data, 'order', 0, 10000) &&
+             isOptionalTimestampOrString(data, 'createdAt') &&
+             isOptionalNumInRange(data, 'createdAtMs', 0, 9999999999999) &&
+             isOptionalTimestampOrString(data, 'updatedAt') &&
+             isOptionalNumInRange(data, 'updatedAtMs', 0, 9999999999999);
+    }
+
+    function isValidCoupon(data) {
+      return hasRequiredFields(['code', 'type', 'value', 'minOrder', 'active']) &&
+             hasOnlyAllowedFields([
+               'id', 'code', 'type', 'value', 'minOrder', 'active',
+               'desc', 'label', 'maxDiscount', 'maxUses', 'usageCount',
+               'expiresAt', 'createdAt', 'createdAtMs', 'updatedAt', 'updatedAtMs'
+             ]) &&
+             isOptionalBoundedString(data, 'id', 100) &&
+             isNonEmptyTrimmedString(data.code, 40) &&
+             data.type in ['percent', 'fixed'] &&
+             isNum(data.value) && data.value > 0 &&
+             ((data.type == 'percent' && data.value <= 100) ||
+              (data.type == 'fixed' && data.value <= 100000)) &&
+             isNum(data.minOrder) && data.minOrder >= 0 && data.minOrder <= 100000 &&
+             data.active is bool &&
+             isOptionalBoundedString(data, 'desc', 240) &&
+             isOptionalBoundedString(data, 'label', 80) &&
+             isOptionalNullableNumInRange(data, 'maxDiscount', 0, 100000) &&
+             isOptionalNullableNumInRange(data, 'maxUses', 0, 1000000) &&
+             isOptionalNumInRange(data, 'usageCount', 0, 1000000) &&
+             isOptionalTimestampOrString(data, 'expiresAt') &&
+             isOptionalTimestampOrString(data, 'createdAt') &&
+             isOptionalNumInRange(data, 'createdAtMs', 0, 9999999999999) &&
+             isOptionalTimestampOrString(data, 'updatedAt') &&
+             isOptionalNumInRange(data, 'updatedAtMs', 0, 9999999999999);
+    }
+
+    function isValidOrderCore(data) {
+      return hasRequiredFields([
+               'orderId', 'customer', 'phone', 'address', 'items',
+               'subtotal', 'discount', 'couponCode', 'total',
+               'status', 'createdAt', 'createdAtMs'
+             ]) &&
+             isNonEmptyTrimmedString(data.orderId, 64) &&
+             isNonEmptyTrimmedString(data.customer, 120) &&
+             isBoundedString(data.phone, 0, 30) &&
+             isBoundedString(data.address, 0, 250) &&
+             data.items is list &&
+             data.items.size() >= 1 &&
+             data.items.size() <= 50 &&
+             isValidOrderItem(data.items[0]) &&
+             isValidOrderItem(data.items[data.items.size() - 1]) &&
+             isNum(data.subtotal) && data.subtotal >= 0 && data.subtotal <= 1000000 &&
+             isNum(data.discount) && data.discount >= 0 && data.discount <= 1000000 &&
+             isBoundedString(data.couponCode, 0, 40) &&
+             isNum(data.total) && data.total >= 0 && data.total <= 1000000 &&
+             data.total <= data.subtotal &&
+             isBoundedString(data.createdAt, 1, 64) &&
+             isNum(data.createdAtMs) && data.createdAtMs >= 0 && data.createdAtMs <= 9999999999999;
+    }
+
+    function isValidOrderCreate(data) {
+      return hasOnlyAllowedFields([
+               'orderId', 'customer', 'phone', 'address', 'items',
+               'subtotal', 'discount', 'couponCode', 'total',
+               'status', 'createdAt', 'createdAtMs'
+             ]) &&
+             isValidOrderCore(data) &&
+             data.status == 'جديد';
+    }
+
+    function isValidOrderUpdate(data) {
+      return hasOnlyAllowedFields([
+               'orderId', 'customer', 'phone', 'address', 'items',
+               'subtotal', 'discount', 'couponCode', 'total',
+               'status', 'createdAt', 'createdAtMs',
+               'updatedAt', 'updatedAtMs'
+             ]) &&
+             isValidOrderCore(data) &&
+             data.status in [
+               'جديد', 'قيد التحضير', 'جاري التحضير', 'جاهز',
+               'قيد التوصيل', 'في الطريق', 'تم التوصيل',
+               'تم التسليم', 'مكتمل', 'ملغي'
+             ] &&
+             isOptionalTimestampOrString(data, 'updatedAt') &&
+             isOptionalNumInRange(data, 'updatedAtMs', 0, 9999999999999);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Store Settings (settings/store) — Public read, Admin write
+    match /settings/{docId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+                       docId == 'store' &&
+                       isValidStoreSettings(request.resource.data);
+      allow update: if isAdmin() &&
+                       docId == 'store' &&
+                       isValidStoreSettings(request.resource.data);
+      allow delete: if isAdmin() && docId == 'store';
+    }
+
+    // 2. Drinks Catalog — Public read, Admin write
+    match /drinks/{drinkId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+                       isValidDrink(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidDrink(request.resource.data) &&
+                       isOptionalImmutableUnchanged('createdAt') &&
+                       isOptionalImmutableUnchanged('createdAtMs');
+      allow delete: if isAdmin();
+    }
+
+    // 3. Promotional Offers — Public read, Admin write
+    match /offers/{offerId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+                       isValidOffer(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidOffer(request.resource.data) &&
+                       isOptionalImmutableUnchanged('createdAt') &&
+                       isOptionalImmutableUnchanged('createdAtMs');
+      allow delete: if isAdmin();
+    }
+
+    // 4. Discount Coupons — Public read, Admin write
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+                       isValidCoupon(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidCoupon(request.resource.data) &&
+                       isOptionalImmutableUnchanged('createdAt') &&
+                       isOptionalImmutableUnchanged('createdAtMs');
+      allow delete: if isAdmin();
+    }
+
+    // 5. Customer Orders — Public strictly-validated create, Admin-only read/update/delete
+    // PII Protection: Unauthenticated visitors cannot read, list, update, or delete orders.
+    match /orders/{orderId} {
+      allow read: if isAdmin();
+      allow create: if isValidOrderCreate(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidOrderUpdate(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['orderId', 'createdAt', 'createdAtMs']);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Default Deny — Block all other collections and nested subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
