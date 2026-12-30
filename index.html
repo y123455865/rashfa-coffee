@@ -267,10 +267,10 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
+  gap: 6px;
+  padding: 9px 19px;
   border-radius: var(--radius-pill);
-  font-size: 0.94rem;
+  font-size: 0.87rem;
   font-weight: 700;
   text-decoration: none;
   border: 1.5px solid transparent;
@@ -280,15 +280,15 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 
 .btn:active { transform: scale(0.96); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-.btn-sm { padding: 8px 15px; font-size: 0.84rem; }
-.btn-lg { padding: 14px 32px; font-size: 1rem; }
+.btn-sm { padding: 6px 13px; font-size: 0.79rem; }
+.btn-lg { padding: 11px 24px; font-size: 0.93rem; }
 .btn-block { width: 100%; }
 
 .btn-primary {
   background: linear-gradient(180deg, #27a770 0%, #17754d 100%);
   color: #fff;
   border-color: rgba(154, 245, 204, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 22px rgba(8, 66, 42, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px rgba(8, 66, 42, 0.4);
 }
 .btn-primary:hover { transform: translateY(-2px); background: linear-gradient(180deg, #2ebd7f 0%, #1b8558 100%); }
 
@@ -296,7 +296,7 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   background: linear-gradient(180deg, #26d367 0%, #169a48 100%);
   color: #fff;
   border-color: rgba(185, 255, 211, 0.4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px rgba(10, 88, 40, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px rgba(10, 88, 40, 0.4);
 }
 .btn-whatsapp:hover { transform: translateY(-2px); background: linear-gradient(180deg, #2ee071 0%, #19ac51 100%); }
 
@@ -304,8 +304,8 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 .btn-outline:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; }
 
 .btn-card {
-  padding: 9px 16px;
-  font-size: 0.86rem;
+  padding: 7px 14px;
+  font-size: 0.81rem;
   background: linear-gradient(180deg, #259e69 0%, #156e47 100%);
   color: #fff;
   border-color: rgba(162, 246, 208, 0.3);
@@ -321,7 +321,7 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   color: #161004;
   font-weight: 800;
   border-color: rgba(255, 238, 194, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 22px rgba(154, 108, 28, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 18px rgba(154, 108, 28, 0.35);
 }
 .btn-gold:hover { transform: translateY(-2px); background: linear-gradient(180deg, #f5cd7a 0%, #cf9632 100%); }
 
@@ -329,8 +329,8 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   background: rgba(217, 65, 65, 0.18);
   color: #ffb0b0;
   border-color: rgba(255, 120, 120, 0.36);
-  padding: 7px 13px;
-  font-size: 0.82rem;
+  padding: 6px 11px;
+  font-size: 0.78rem;
 }
 .btn-danger:hover { background: rgba(217, 65, 65, 0.36); color: #fff; }
 
@@ -338,8 +338,8 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   background: rgba(217, 65, 65, 0.22);
   color: #ffd0d0;
   border-color: rgba(255, 130, 130, 0.45);
-  padding: 9px 18px;
-  font-size: 0.86rem;
+  padding: 7px 15px;
+  font-size: 0.81rem;
 }
 .btn-danger-lg:hover { background: rgba(217, 65, 65, 0.42); color: #fff; }
 
@@ -536,29 +536,27 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   direction: ltr;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 8px;
+  gap: 8px;
+  padding: 4px 6px;
   border-radius: 99px;
   background: rgba(5, 29, 20, 0.88);
   border: 1px solid rgba(132, 245, 194, 0.28);
-  box-shadow: 0 12px 26px rgba(1, 15, 9, 0.45);
+  box-shadow: 0 10px 22px rgba(1, 15, 9, 0.42);
 }
 
 .orbit-arrow {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: linear-gradient(180deg, rgba(35, 134, 93, 0.45) 0%, rgba(13, 62, 43, 0.85) 100%);
   color: #fff;
-  font-size: 1.35rem;
-  line-height: 1;
-  font-weight: 800;
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: transform 0.18s var(--ease), background 0.2s ease, border-color 0.2s ease;
 }
+.orbit-arrow svg { width: 15px; height: 15px; }
 .orbit-arrow:hover {
   transform: scale(1.08);
   border-color: var(--gold-soft);
@@ -570,19 +568,19 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   direction: rtl;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-inline: 6px;
-  min-width: 150px;
+  gap: 7px;
+  padding-inline: 5px;
+  min-width: 128px;
   justify-content: center;
 }
-.orbit-pill-name { font-size: 0.86rem; font-weight: 800; color: #fff; white-space: nowrap; }
+.orbit-pill-name { font-size: 0.81rem; font-weight: 800; color: #fff; white-space: nowrap; }
 .orbit-pill-price {
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 900;
   color: var(--gold-soft);
   background: rgba(214, 162, 74, 0.16);
   border: 1px solid rgba(243, 208, 133, 0.35);
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -1463,8 +1461,8 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   .contact-cta-group { flex-direction: column; }
   .contact-cta-group .btn { width: 100%; }
   .social-links { justify-content: center; }
-  .floating-cart-inner { padding: 10px 14px; font-size: 0.86rem; }
-  .toast.above-cart { bottom: 88px; }
+  .floating-cart-inner { padding: 8px 13px; font-size: 0.82rem; }
+  .toast.above-cart { bottom: 84px; }
 }
 
 @media (max-width: 390px) {
@@ -1473,9 +1471,9 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   .orbit-carousel { height: 226px; }
   .orbit-cup-item { width: 124px; height: 210px; margin-top: -105px; margin-left: -62px; }
   .orbit-cup-img { max-height: 198px; }
-  .orbit-controls { gap: 7px; padding: 4px 6px; }
-  .orbit-arrow { width: 30px; height: 30px; font-size: 1.2rem; }
-  .btn { padding: 11px 18px; font-size: 0.9rem; }
+  .orbit-controls { gap: 6px; padding: 3px 5px; }
+  .orbit-arrow { width: 26px; height: 26px; }
+  .btn { padding: 8px 15px; font-size: 0.82rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
