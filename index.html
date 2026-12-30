@@ -498,14 +498,93 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   background: linear-gradient(165deg, rgba(22, 82, 58, 0.9) 0%, rgba(9, 40, 28, 0.96) 100%);
   border: 1px solid var(--border-subtle);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 34px rgba(2, 16, 11, 0.38);
-  transition: transform 0.28s var(--ease), border-color 0.2s ease;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.34s ease;
+  will-change: transform;
 }
 
 .drink-card.featured {
   border-color: rgba(126, 232, 184, 0.36);
   background: linear-gradient(165deg, rgba(28, 98, 69, 0.94) 0%, rgba(10, 44, 31, 0.97) 100%);
 }
-.drink-card:hover { transform: translateY(-5px); border-color: rgba(154, 245, 204, 0.5); }
+.drink-card:hover { transform: translate3d(0, -6px, 0) scale(1.015); border-color: rgba(154, 245, 204, 0.5); }
+
+/* 3D Pop-Forward Animation when tapping Order / Add to Cart */
+.drink-card.order-pop {
+  transform: translate3d(0, -14px, 0) scale(1.05) !important;
+  border-color: rgba(140, 248, 200, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 30px 58px rgba(2, 20, 12, 0.72),
+    0 0 28px rgba(40, 196, 128, 0.38) !important;
+  z-index: 8;
+}
+
+.drink-card.order-pop .drink-visual img {
+  transform: translate3d(0, -16px, 0) scale(1.14) rotate(-3deg) !important;
+}
+
+.drink-card.has-in-cart {
+  border-color: rgba(243, 208, 133, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 188, 0.24), 0 18px 36px rgba(2, 18, 11, 0.48);
+}
+
+.pop-plus-one {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #f6d58b 0%, #28b477 100%);
+  color: #052015;
+  font-size: 0.92rem;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 12;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  animation: popPlusFloat 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popPlusFloat {
+  0% { opacity: 0; transform: translate(-50%, -10%) scale(0.6); }
+  25% { opacity: 1; transform: translate(-50%, -65%) scale(1.14); }
+  100% { opacity: 0; transform: translate(-50%, -155%) scale(0.95); }
+}
+
+.hero-cup-img.order-surge {
+  transform: translate3d(0, -18px, 0) scale(1.12) rotate(-2.5deg) !important;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.btn.btn-pop {
+  transform: translate3d(0, -3px, 0) scale(1.06) !important;
+  box-shadow: 0 16px 34px rgba(40, 196, 128, 0.52) !important;
+}
+
+.floating-cart-inner.bar-pop {
+  animation: barPopBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes barPopBounce {
+  0% { transform: scale(1); }
+  45% { transform: translateY(-6px) scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.full-page-view.page-pop-in {
+  animation: pagePopForward 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pagePopForward {
+  0% { opacity: 0.25; transform: translate3d(0, 18px, 0) scale(0.975); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.offer-card.order-pop {
+  transform: translate3d(0, -12px, 0) scale(1.045) !important;
+  border-color: rgba(243, 208, 133, 0.92) !important;
+  box-shadow: 0 30px 56px rgba(2, 18, 11, 0.72), 0 0 28px rgba(243, 208, 133, 0.32) !important;
+}
 
 .product-tag {
   position: absolute;
@@ -1956,7 +2035,7 @@ function renderStorefront(skipHeroAnim = true) {
       .map((d) => {
         const qtyInCart = cart.get(d.id) || 0;
         return `
-        <article class="drink-card ${d.featured ? 'featured' : ''}">
+        <article class="drink-card ${d.featured ? 'featured' : ''} ${qtyInCart ? 'has-in-cart' : ''}" data-card-id="${escapeHtml(d.id)}">
           ${d.badge ? `<span class="product-tag">${escapeHtml(d.badge)}</span>` : ''}
           <div class="drink-visual">
             <img src="${getDrinkImage(d)}" alt="${escapeHtml(d.name)}" loading="lazy" />
@@ -2023,10 +2102,25 @@ heroThumbsEl.addEventListener('click', (e) => {
   }
 });
 
+function animateCardPopForward(cardEl) {
+  if (!cardEl) return;
+  cardEl.classList.remove('order-pop');
+  void cardEl.offsetWidth;
+  cardEl.classList.add('order-pop', 'has-in-cart');
+
+  const plus = document.createElement('span');
+  plus.className = 'pop-plus-one';
+  plus.textContent = '+1 ☕';
+  cardEl.appendChild(plus);
+  setTimeout(() => plus.remove(), 740);
+  setTimeout(() => cardEl.classList.remove('order-pop'), 460);
+}
+
 menuGrid.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-add]');
   if (!btn) return;
-  addToCart(btn.dataset.add);
+  const card = btn.closest('.drink-card');
+  addToCart(btn.dataset.add, card, btn);
 });
 
 offersGrid.addEventListener('click', (e) => {
@@ -2035,9 +2129,16 @@ offersGrid.addEventListener('click', (e) => {
   const offer = getOfferById(btn.dataset.offerAction);
   if (!offer) return;
 
+  const card = btn.closest('.offer-card');
+  if (card) {
+    card.classList.add('order-pop');
+    setTimeout(() => card.classList.remove('order-pop'), 420);
+  }
+  swirlImpulse = 0.7;
+
   if (offer.couponCode) {
     applyPromoCode(offer.couponCode);
-    openOrderPage();
+    setTimeout(() => openOrderPage(), 220);
     return;
   }
 
@@ -2055,16 +2156,25 @@ offersGrid.addEventListener('click', (e) => {
   ].filter((x) => x !== null);
 
   const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(offerLines.join('\n'))}`;
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  setTimeout(() => window.open(waUrl, '_blank', 'noopener,noreferrer'), 240);
 });
 
-document.getElementById('heroOrderBtn').addEventListener('click', () => {
+const heroOrderBtnEl = document.getElementById('heroOrderBtn');
+heroOrderBtnEl.addEventListener('click', () => {
   if (!activeDrinkId) {
     showToast('لا توجد منتجات متاحة حاليًا');
     return;
   }
+  heroOrderBtnEl.classList.add('btn-pop');
+  heroCupImg.classList.add('order-surge');
+  swirlImpulse = 0.95;
   addToCart(activeDrinkId);
-  openOrderPage();
+
+  setTimeout(() => {
+    heroOrderBtnEl.classList.remove('btn-pop');
+    heroCupImg.classList.remove('order-surge');
+    openOrderPage();
+  }, 300);
 });
 
 // =====================================================================
@@ -2093,23 +2203,43 @@ function calculateTotals() {
   return { totalCount, subtotal, discount, finalTotal, coupon };
 }
 
-function updateCartIndicators() {
+function updateCartIndicators(animateBar = false) {
   const { totalCount, finalTotal } = calculateTotals();
   cartBadge.textContent = String(totalCount);
   cartBadge.classList.add('bump');
-  setTimeout(() => cartBadge.classList.remove('bump'), 200);
+  setTimeout(() => cartBadge.classList.remove('bump'), 220);
 
   fcCount.textContent = String(totalCount);
   fcTotal.textContent = `${finalTotal} ج.م`;
   floatingCartBar.hidden = totalCount === 0;
+
+  if (animateBar && totalCount > 0) {
+    const inner = document.getElementById('floatingCartBtn');
+    if (inner) {
+      inner.classList.remove('bar-pop');
+      void inner.offsetWidth;
+      inner.classList.add('bar-pop');
+    }
+  }
 }
 
-function addToCart(drinkId) {
+function addToCart(drinkId, cardEl = null, btnEl = null) {
   const d = getDrinkById(drinkId);
   if (!d || d.available === false) return;
-  cart.set(drinkId, (cart.get(drinkId) || 0) + 1);
+  const nextQty = (cart.get(drinkId) || 0) + 1;
+  cart.set(drinkId, nextQty);
   lastSubmittedOrder = null;
-  renderStorefront(true);
+  swirlImpulse = Math.max(swirlImpulse, 0.65);
+
+  if (cardEl && btnEl) {
+    btnEl.classList.add('in-cart');
+    btnEl.textContent = `في السلة (${nextQty}) +`;
+    animateCardPopForward(cardEl);
+    updateCartIndicators(true);
+  } else {
+    renderStorefront(true);
+    updateCartIndicators(true);
+  }
   showToast(`تمت إضافة "${d.name}" إلى السلة ✓`);
 }
 
@@ -2131,6 +2261,9 @@ function applyPromoCode(rawCode) {
 
 function openOrderPage() {
   switchView('order');
+  orderPage.classList.remove('page-pop-in');
+  void orderPage.offsetWidth;
+  orderPage.classList.add('page-pop-in');
   renderOrderPage();
 }
 
