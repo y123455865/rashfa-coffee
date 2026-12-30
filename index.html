@@ -417,34 +417,48 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   box-shadow: 0 8px 20px rgba(20, 120, 78, 0.35);
 }
 
-/* 3D Circular Orbital Cup Carousel Stage */
+/* Cinematic 3D Commercial Hero Showcase Stage */
 .hero-stage {
   position: relative;
-  min-height: clamp(360px, 52vh, 510px);
+  min-height: clamp(390px, 56vh, 540px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   perspective: 1100px;
   user-select: none;
+  isolation: isolate;
 }
 
 .hero-spotlight {
   position: absolute;
-  top: 44%;
+  top: 43%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(250px, 38vw, 450px);
-  height: clamp(250px, 38vw, 450px);
+  width: clamp(280px, 42vw, 480px);
+  height: clamp(280px, 42vw, 480px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(58, 200, 140, 0.36) 0%, rgba(25, 120, 82, 0.14) 44%, transparent 72%);
+  background: radial-gradient(circle, rgba(116, 204, 132, 0.34) 0%, rgba(28, 132, 86, 0.16) 44%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.55s ease;
+}
+
+.hero-stage-canvas {
+  position: absolute;
+  inset: -24px -32px 32px;
+  width: calc(100% + 64px);
+  height: calc(100% - 8px);
   pointer-events: none;
 }
+
+.hero-canvas-back { z-index: 2; }
+.hero-canvas-front { z-index: 7; }
 
 .orbit-carousel {
   position: relative;
   width: 100%;
-  height: clamp(275px, 44vh, 415px);
+  height: clamp(305px, 48vh, 450px);
   display: grid;
   place-items: center;
   z-index: 5;
@@ -467,14 +481,14 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: clamp(-135px, -21vh, -200px);
-  margin-left: clamp(-82px, -11vw, -115px);
-  width: clamp(164px, 22vw, 230px);
-  height: clamp(270px, 42vh, 400px);
+  margin-top: clamp(-150px, -23vh, -218px);
+  margin-left: clamp(-90px, -12vw, -126px);
+  width: clamp(180px, 24vw, 252px);
+  height: clamp(300px, 46vh, 436px);
   display: grid;
   place-items: center;
   will-change: transform, opacity;
-  transition: transform 0.52s var(--ease), opacity 0.42s ease;
+  transition: transform 0.54s var(--ease), opacity 0.42s ease;
   pointer-events: none;
 }
 
@@ -493,55 +507,58 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   display: grid;
   place-items: center;
   transition: transform 0.34s var(--ease-bounce);
+  transform-style: preserve-3d;
 }
 
 .orbit-cup-item.is-active .orbit-cup-inner {
-  animation: cupFloat 4.6s ease-in-out infinite;
+  animation: cupCinemaFloat 5.4s ease-in-out infinite;
 }
 
 .orbit-cup-item.order-surge .orbit-cup-inner {
   animation: none !important;
-  transform: translate3d(0, -18px, 0) scale(1.13) rotate(-2.5deg) !important;
+  transform: translate3d(0, -18px, 0) scale(1.12) rotate(-3deg) !important;
 }
 
 .orbit-cup-img {
-  max-height: clamp(245px, 40vh, 390px);
+  height: clamp(280px, 43vh, 410px);
   max-width: 100%;
   width: auto;
-  height: auto;
   object-fit: contain;
   pointer-events: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 16px 24px rgba(1, 16, 10, 0.5));
+  filter: drop-shadow(0 24px 30px rgba(1, 16, 10, 0.58));
 }
 
-@keyframes cupFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
-  50% { transform: translate3d(0, -11px, 0) rotate(1.2deg); }
+@keyframes cupCinemaFloat {
+  0%   { transform: translate3d(0, 0, 0) rotate(-3.4deg) scale(1); }
+  28%  { transform: translate3d(4px, -13px, 0) rotate(2.6deg) scale(1.032); }
+  55%  { transform: translate3d(-2px, -7px, 0) rotate(3.4deg) scale(1.018); }
+  80%  { transform: translate3d(-5px, -14px, 0) rotate(-2.2deg) scale(1.03); }
+  100% { transform: translate3d(0, 0, 0) rotate(-3.4deg) scale(1); }
 }
 
 .hero-cup-shadow {
-  width: clamp(130px, 18vw, 195px);
-  height: 20px;
-  margin: -6px auto 12px;
+  width: clamp(140px, 19vw, 205px);
+  height: 22px;
+  margin: -10px auto 12px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(1, 14, 9, 0.65) 0%, transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(1, 14, 9, 0.68) 0%, transparent 72%);
   position: relative;
   z-index: 3;
 }
 
 .orbit-controls {
   position: relative;
-  z-index: 8;
+  z-index: 9;
   direction: ltr;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 4px 6px;
   border-radius: 99px;
-  background: rgba(5, 29, 20, 0.88);
+  background: rgba(5, 29, 20, 0.9);
   border: 1px solid rgba(132, 245, 194, 0.28);
-  box-shadow: 0 10px 22px rgba(1, 15, 9, 0.42);
+  box-shadow: 0 10px 22px rgba(1, 15, 9, 0.45);
 }
 
 .orbit-arrow {
@@ -587,19 +604,13 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 
 .orbit-hint {
   position: relative;
-  z-index: 8;
+  z-index: 9;
   margin-top: 8px;
   font-size: 0.74rem;
   font-weight: 700;
   color: rgba(216, 238, 228, 0.72);
   text-align: center;
 }
-
-.orbit-bean { position: absolute; pointer-events: none; will-change: transform; }
-.bean-1 { width: 44px; top: 6%; right: 10%; z-index: 2; opacity: 0.8; animation: beanA 6s ease-in-out infinite; }
-.bean-2 { width: 52px; top: 16%; left: 6%; z-index: 3; opacity: 0.85; animation: beanB 5.5s ease-in-out infinite; }
-.bean-3 { width: 54px; bottom: 24%; left: 8%; z-index: 3; opacity: 0.82; animation: beanA 6.6s ease-in-out infinite; }
-.bean-4 { width: 42px; bottom: 26%; right: 8%; z-index: 2; opacity: 0.82; animation: beanB 5.8s ease-in-out infinite; }
 
 @keyframes beanA {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); }
@@ -1436,10 +1447,11 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   .nav-links { display: none; }
   .hero-container { grid-template-columns: 1fr; text-align: center; }
   .hero-copy { order: 2; }
-  .hero-stage { order: 1; min-height: 315px; }
-  .orbit-carousel { height: 260px; }
-  .orbit-cup-item { width: 152px; height: 250px; margin-top: -125px; margin-left: -76px; }
-  .orbit-cup-img { max-height: 238px; }
+  .hero-stage { order: 1; min-height: 350px; }
+  .hero-stage-canvas { inset: -16px -14px 28px; width: calc(100% + 28px); height: calc(100% - 12px); }
+  .orbit-carousel { height: 285px; }
+  .orbit-cup-item { width: 170px; height: 274px; margin-top: -137px; margin-left: -85px; }
+  .orbit-cup-img { height: 264px; }
   .hero-subtitle { margin-inline: auto; }
   .hero-cta-row { justify-content: center; }
   .hero-thumbs { margin-inline: auto; max-width: 440px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
@@ -1468,9 +1480,9 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 @media (max-width: 390px) {
   .section { padding-inline: 12px; }
   .hero-title { font-size: 2.02rem; }
-  .orbit-carousel { height: 226px; }
-  .orbit-cup-item { width: 124px; height: 210px; margin-top: -105px; margin-left: -62px; }
-  .orbit-cup-img { max-height: 198px; }
+  .orbit-carousel { height: 256px; }
+  .orbit-cup-item { width: 152px; height: 244px; margin-top: -122px; margin-left: -76px; }
+  .orbit-cup-img { height: 236px; }
   .orbit-controls { gap: 6px; padding: 3px 5px; }
   .orbit-arrow { width: 26px; height: 26px; }
   .btn { padding: 8px 15px; font-size: 0.82rem; }
@@ -1540,15 +1552,14 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
           </div>
 
           <div class="hero-stage" id="heroStage">
-            <div class="hero-spotlight" aria-hidden="true"></div>
-            <img src="" data-asset="coffee_bean" alt="" class="orbit-bean bean-1" aria-hidden="true" />
-            <img src="" data-asset="coffee_bean" alt="" class="orbit-bean bean-2" aria-hidden="true" />
-            <img src="" data-asset="coffee_bean" alt="" class="orbit-bean bean-3" aria-hidden="true" />
-            <img src="" data-asset="coffee_bean" alt="" class="orbit-bean bean-4" aria-hidden="true" />
+            <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
+            <canvas class="hero-stage-canvas hero-canvas-back" id="heroStageBackCanvas" aria-hidden="true"></canvas>
 
             <div class="orbit-carousel" id="heroOrbitCarousel" aria-roledescription="carousel" aria-label="عارض المشروبات الدائري">
               <div class="orbit-track" id="heroOrbitTrack"></div>
             </div>
+
+            <canvas class="hero-stage-canvas hero-canvas-front" id="heroStageFrontCanvas" aria-hidden="true"></canvas>
 
             <div class="hero-cup-shadow" aria-hidden="true"></div>
 
@@ -2356,46 +2367,383 @@ document.getElementById('brandSecretTrigger')?.addEventListener('click', handleS
 document.getElementById('footerSecretTrigger')?.addEventListener('click', handleSecretLogoTap);
 
 // =====================================================================
-// 3. LIGHTWEIGHT 60FPS COFFEE BEANS CANVAS
+// 3. LIGHTWEIGHT 60FPS CANVAS: AMBIENT BEANS + CINEMATIC HERO STAGE
 // =====================================================================
 const canvas = document.getElementById('beansCanvas');
 const ctx = canvas.getContext('2d');
+const heroBackCanvas = document.getElementById('heroStageBackCanvas');
+const heroBackCtx = heroBackCanvas ? heroBackCanvas.getContext('2d') : null;
+const heroFrontCanvas = document.getElementById('heroStageFrontCanvas');
+const heroFrontCtx = heroFrontCanvas ? heroFrontCanvas.getContext('2d') : null;
+const heroSpotlightEl = document.getElementById('heroSpotlight');
+
 const beanImg = new Image();
+let blurBeanCanvas = null;
+
+function buildBlurBeanSprite() {
+  if (!beanImg.complete || !beanImg.naturalWidth) return;
+  const off = document.createElement('canvas');
+  off.width = 88;
+  off.height = 98;
+  const octx = off.getContext('2d');
+  try {
+    octx.filter = 'blur(2.2px)';
+  } catch {}
+  octx.drawImage(beanImg, 12, 12, 64, 74);
+  blurBeanCanvas = off;
+}
+beanImg.onload = buildBlurBeanSprite;
 beanImg.src = ASSETS.coffee_bean;
+if (beanImg.complete) buildBlurBeanSprite();
+
+const DRINK_THEMES = {
+  pistachio_latte: {
+    ribbonA: [194, 224, 140],
+    ribbonB: [238, 210, 134],
+    glow: 'radial-gradient(circle, rgba(132, 208, 136, 0.36) 0%, rgba(28, 134, 86, 0.16) 44%, transparent 72%)',
+    particleType: 'pistachio',
+    accentA: '#b9db7e',
+    accentB: '#edd792',
+  },
+  caramel_frappe: {
+    ribbonA: [238, 178, 92],
+    ribbonB: [248, 218, 152],
+    glow: 'radial-gradient(circle, rgba(224, 158, 68, 0.34) 0%, rgba(36, 122, 82, 0.16) 46%, transparent 72%)',
+    particleType: 'caramel',
+    accentA: '#e7a043',
+    accentB: '#f7d894',
+  },
+  iced_latte: {
+    ribbonA: [238, 210, 168],
+    ribbonB: [152, 220, 182],
+    glow: 'radial-gradient(circle, rgba(176, 220, 186, 0.32) 0%, rgba(26, 128, 84, 0.16) 46%, transparent 72%)',
+    particleType: 'latte',
+    accentA: '#edd4ae',
+    accentB: '#d8f4ea',
+  },
+  mocha_swirl: {
+    ribbonA: [204, 146, 94],
+    ribbonB: [242, 202, 138],
+    glow: 'radial-gradient(circle, rgba(186, 124, 72, 0.34) 0%, rgba(26, 118, 78, 0.16) 46%, transparent 72%)',
+    particleType: 'mocha',
+    accentA: '#7a4424',
+    accentB: '#e3b574',
+  },
+  vanilla_cold_brew: {
+    ribbonA: [246, 224, 178],
+    ribbonB: [134, 216, 170],
+    glow: 'radial-gradient(circle, rgba(112, 204, 150, 0.34) 0%, rgba(24, 120, 80, 0.16) 46%, transparent 72%)',
+    particleType: 'vanilla',
+    accentA: '#f5e2b8',
+    accentB: '#dcb66b',
+  },
+};
+
+let activeHeroTheme = DRINK_THEMES.pistachio_latte;
+
+function resolveDrinkTheme(drink) {
+  if (!drink) return DRINK_THEMES.pistachio_latte;
+  const name = String(drink.name || '');
+  if (/بستاشيو|فستق|pistachio/i.test(name) || drink.asset === 'pistachio_latte') return DRINK_THEMES.pistachio_latte;
+  if (/كراميل|caramel/i.test(name) || drink.asset === 'caramel_frappe') return DRINK_THEMES.caramel_frappe;
+  if (/موكا|شوكول|mocha/i.test(name) || drink.asset === 'mocha_swirl') return DRINK_THEMES.mocha_swirl;
+  if (/فانيلا|فانيليا|كولد برو|vanilla/i.test(name) || drink.asset === 'vanilla_cold_brew') return DRINK_THEMES.vanilla_cold_brew;
+  if (/لاتيه|latte/i.test(name) || drink.asset === 'iced_latte') return DRINK_THEMES.iced_latte;
+  return DRINK_THEMES.pistachio_latte;
+}
+
+function applyHeroDrinkTheme(drink) {
+  activeHeroTheme = resolveDrinkTheme(drink);
+  if (heroSpotlightEl) {
+    heroSpotlightEl.style.background = activeHeroTheme.glow;
+  }
+}
 
 const isMobile = () => window.innerWidth <= 820;
 let vw = window.innerWidth;
 let vh = window.innerHeight;
+let stageW = 460;
+let stageH = 460;
 let rafId = null;
 let swirlImpulse = 0;
+let animTime = 0;
 const beans = [];
+const heroParticles = [];
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function resizeCanvas() {
   vw = window.innerWidth;
   vh = window.innerHeight;
-  const dpr = isMobile() ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+  const dpr = isMobile() ? 1 : Math.min(window.devicePixelRatio || 1, 1.35);
   canvas.width = Math.floor(vw * dpr);
   canvas.height = Math.floor(vh * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  if (heroBackCanvas && heroFrontCanvas) {
+    const rect = heroBackCanvas.getBoundingClientRect();
+    stageW = Math.max(260, Math.round(rect.width || (isMobile() ? vw : 520)));
+    stageH = Math.max(280, Math.round(rect.height || (isMobile() ? 350 : 490)));
+    heroBackCanvas.width = Math.floor(stageW * dpr);
+    heroBackCanvas.height = Math.floor(stageH * dpr);
+    heroBackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    heroFrontCanvas.width = Math.floor(stageW * dpr);
+    heroFrontCanvas.height = Math.floor(stageH * dpr);
+    heroFrontCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 }
 
 function initBeans() {
   beans.length = 0;
-  const count = isMobile() ? 6 : 11;
+  const count = isMobile() ? 5 : 9;
   for (let i = 0; i < count; i++) {
-    const depth = 0.45 + Math.random() * 0.7;
+    const depth = 0.4 + Math.random() * 0.55;
     beans.push({
       x: Math.random() * vw,
       y: Math.random() * vh,
-      vx: (Math.random() - 0.5) * 0.24 * depth,
-      vy: (-0.14 - Math.random() * 0.17) * depth,
-      size: 18 + depth * 25,
+      vx: (Math.random() - 0.5) * 0.2 * depth,
+      vy: (-0.12 - Math.random() * 0.14) * depth,
+      size: 16 + depth * 22,
       depth,
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.011,
-      alpha: 0.18 + depth * 0.28,
+      vrot: (Math.random() - 0.5) * 0.01,
+      alpha: 0.14 + depth * 0.2,
     });
+  }
+
+  // Commercial 3D Hero Stage Orbiting Coffee Beans & Flavor Pieces (Back + Front Depth-of-Field)
+  heroParticles.length = 0;
+  const backCount = isMobile() ? 14 : 18;
+  const frontCount = isMobile() ? 4 : 6;
+
+  // Back & midground ring framing the entire cup
+  for (let i = 0; i < backCount; i++) {
+    const baseAngle = (i / backCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.32;
+    const isFlavor = i % 3 === 1;
+    const isCrumb = i % 5 === 0;
+    const ringScale = isCrumb ? 0.56 + Math.random() * 0.38 : 0.62 + Math.random() * 0.34;
+    heroParticles.push({
+      layer: 'back',
+      kind: isCrumb ? 'crumb' : isFlavor ? 'flavor' : 'bean',
+      angle: baseAngle,
+      speed: (0.0022 + Math.random() * 0.0024) * (i % 2 === 0 ? 1 : -0.7),
+      rxFactor: ringScale * (0.38 + Math.random() * 0.08),
+      ryFactor: ringScale * (0.38 + Math.random() * 0.09),
+      bobAmp: 4 + Math.random() * 7,
+      bobPhase: Math.random() * Math.PI * 2,
+      size: isCrumb ? 6 + Math.random() * 5 : isFlavor ? 15 + Math.random() * 10 : 20 + Math.random() * 16,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.018,
+      alpha: isCrumb ? 0.72 : 0.68 + Math.random() * 0.28,
+    });
+  }
+
+  // Foreground cinematic depth-of-field beans & flavor kernels passing across outer cup edges
+  const fgAngles = [-2.45, -0.72, 0.58, 2.32, 1.38, -1.78];
+  for (let i = 0; i < frontCount; i++) {
+    const isFlavor = i % 3 === 2;
+    heroParticles.push({
+      layer: 'front',
+      kind: isFlavor ? 'flavor' : 'bean',
+      angle: fgAngles[i % fgAngles.length] + (Math.random() - 0.5) * 0.18,
+      speed: (0.0018 + Math.random() * 0.0016) * (i % 2 === 0 ? 1 : -0.85),
+      rxFactor: 0.34 + (i % 2) * 0.08,
+      ryFactor: 0.36 + ((i + 1) % 2) * 0.08,
+      bobAmp: 6 + Math.random() * 7,
+      bobPhase: Math.random() * Math.PI * 2,
+      size: isFlavor ? 22 + Math.random() * 8 : (isMobile() ? 34 : 44) + Math.random() * 12,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.016,
+      alpha: 0.88,
+    });
+  }
+}
+
+function drawSilkRibbons(c, w, h, t, theme) {
+  const [r1, g1, b1] = theme.ribbonA;
+  const [r2, g2, b2] = theme.ribbonB;
+  const surge = swirlImpulse * 22;
+
+  const ribbons = [
+    {
+      y0: h * 0.28 + Math.sin(t * 0.9) * 14 - surge * 0.4,
+      y1: h * 0.62 + Math.cos(t * 0.75) * 20 + surge * 0.5,
+      cy1: h * 0.14 + Math.cos(t * 0.8) * 22,
+      cy2: h * 0.8 + Math.sin(t * 0.85) * 22,
+      rgb: [r1, g1, b1],
+      width: isMobile() ? 24 : 34,
+      alpha: 0.32,
+    },
+    {
+      y0: h * 0.42 + Math.cos(t * 0.82 + 1.2) * 16,
+      y1: h * 0.74 + Math.sin(t * 0.7 + 0.8) * 18 - surge * 0.4,
+      cy1: h * 0.26 + Math.sin(t * 0.72 + 1) * 24,
+      cy2: h * 0.88 + Math.cos(t * 0.78 + 1) * 18,
+      rgb: [r2, g2, b2],
+      width: isMobile() ? 18 : 26,
+      alpha: 0.28,
+    },
+    {
+      y0: h * 0.18 + Math.sin(t * 0.65 + 2.4) * 12,
+      y1: h * 0.54 + Math.cos(t * 0.68 + 2.1) * 18,
+      cy1: h * 0.48 + Math.cos(t * 0.6 + 2) * 20,
+      cy2: h * 0.34 + Math.sin(t * 0.66 + 2) * 24,
+      rgb: [r1, g1, b1],
+      width: isMobile() ? 14 : 20,
+      alpha: 0.22,
+    },
+  ];
+
+  c.save();
+  c.lineCap = 'round';
+  for (let i = 0; i < ribbons.length; i++) {
+    const rb = ribbons[i];
+    const [r, g, b] = rb.rgb;
+    const grad = c.createLinearGradient(0, rb.y0, w, rb.y1);
+    grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+    grad.addColorStop(0.22, `rgba(${r},${g},${b},${(rb.alpha * 0.75).toFixed(2)})`);
+    grad.addColorStop(0.52, `rgba(${r},${g},${b},${rb.alpha.toFixed(2)})`);
+    grad.addColorStop(0.8, `rgba(${r},${g},${b},${(rb.alpha * 0.65).toFixed(2)})`);
+    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+
+    // Wide soft luminous ribbon body
+    c.beginPath();
+    c.moveTo(-w * 0.06, rb.y0);
+    c.bezierCurveTo(w * 0.3, rb.cy1, w * 0.7, rb.cy2, w * 1.06, rb.y1);
+    c.strokeStyle = grad;
+    c.lineWidth = rb.width;
+    c.stroke();
+
+    // Fine glowing silk core thread
+    const coreGrad = c.createLinearGradient(0, rb.y0, w, rb.y1);
+    coreGrad.addColorStop(0, `rgba(255,248,225,0)`);
+    coreGrad.addColorStop(0.45, `rgba(255,248,225,${(rb.alpha * 1.15).toFixed(2)})`);
+    coreGrad.addColorStop(1, `rgba(255,248,225,0)`);
+    c.strokeStyle = coreGrad;
+    c.lineWidth = Math.max(2, rb.width * 0.14);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function drawFlavorPiece(c, p, theme) {
+  const s = p.size;
+  const type = theme.particleType;
+  c.save();
+  if (p.kind === 'crumb') {
+    // Crushed pistachio / golden sparkle fleck
+    c.fillStyle = theme.accentA;
+    c.beginPath();
+    c.moveTo(0, -s * 0.55);
+    c.lineTo(s * 0.45, -s * 0.1);
+    c.lineTo(s * 0.2, s * 0.52);
+    c.lineTo(-s * 0.42, s * 0.22);
+    c.closePath();
+    c.fill();
+    c.fillStyle = 'rgba(255,255,240,0.45)';
+    c.beginPath();
+    c.arc(-s * 0.1, -s * 0.14, s * 0.16, 0, Math.PI * 2);
+    c.fill();
+  } else if (type === 'pistachio') {
+    // Roasted pistachio half kernel (golden outer shell rim + lush pistachio-green interior)
+    c.fillStyle = '#e7d6a5';
+    c.beginPath();
+    c.ellipse(0, 0, s * 0.38, s * 0.56, 0, 0, Math.PI * 2);
+    c.fill();
+    const g = c.createLinearGradient(-s * 0.3, -s * 0.4, s * 0.3, s * 0.4);
+    g.addColorStop(0, '#c6e588');
+    g.addColorStop(0.55, '#8ebc52');
+    g.addColorStop(1, '#587d31');
+    c.fillStyle = g;
+    c.beginPath();
+    c.ellipse(s * 0.03, 0, s * 0.29, s * 0.47, 0.08, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = 'rgba(255,255,235,0.45)';
+    c.beginPath();
+    c.ellipse(-s * 0.08, -s * 0.18, s * 0.08, s * 0.16, -0.2, 0, Math.PI * 2);
+    c.fill();
+  } else if (type === 'caramel') {
+    // Glossy golden caramel droplet
+    const g = c.createRadialGradient(-s * 0.1, -s * 0.15, s * 0.05, 0, 0, s * 0.52);
+    g.addColorStop(0, '#ffe4a3');
+    g.addColorStop(0.5, '#df8f30');
+    g.addColorStop(1, '#8c4b0e');
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(0, -s * 0.56);
+    c.quadraticCurveTo(s * 0.46, 0, 0, s * 0.48);
+    c.quadraticCurveTo(-s * 0.46, 0, 0, -s * 0.56);
+    c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.55)';
+    c.beginPath();
+    c.ellipse(-s * 0.1, -s * 0.08, s * 0.07, s * 0.15, -0.3, 0, Math.PI * 2);
+    c.fill();
+  } else if (type === 'mocha') {
+    // Faceted dark chocolate shard with warm cocoa highlight
+    c.fillStyle = '#4e2712';
+    c.beginPath();
+    c.moveTo(-s * 0.42, -s * 0.25);
+    c.lineTo(s * 0.36, -s * 0.44);
+    c.lineTo(s * 0.46, s * 0.32);
+    c.lineTo(-s * 0.28, s * 0.44);
+    c.closePath();
+    c.fill();
+    c.fillStyle = '#8b512e';
+    c.beginPath();
+    c.moveTo(-s * 0.42, -s * 0.25);
+    c.lineTo(s * 0.36, -s * 0.44);
+    c.lineTo(0, 0);
+    c.closePath();
+    c.fill();
+  } else {
+    // Frosted ice crystal / vanilla cream pearl
+    const g = c.createRadialGradient(-s * 0.12, -s * 0.14, s * 0.04, 0, 0, s * 0.5);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.55, theme.accentA);
+    g.addColorStop(1, 'rgba(255,255,255,0.18)');
+    c.fillStyle = g;
+    c.beginPath();
+    c.roundRect(-s * 0.34, -s * 0.34, s * 0.68, s * 0.68, s * 0.16);
+    c.fill();
+  }
+  c.restore();
+}
+
+function renderHeroStage(t) {
+  if (!heroBackCtx || !heroFrontCtx) return;
+  if (window.scrollY > vh * 1.15) return;
+
+  heroBackCtx.clearRect(0, 0, stageW, stageH);
+  heroFrontCtx.clearRect(0, 0, stageW, stageH);
+
+  // 1) Luminous flowing diagonal silk waves behind cup
+  drawSilkRibbons(heroBackCtx, stageW, stageH, t, activeHeroTheme);
+
+  const cx = stageW * 0.5;
+  const cy = stageH * 0.48;
+  const beanReady = beanImg.complete && beanImg.naturalWidth;
+
+  // 2) Orbiting roasted coffee beans + flavor garnishes (back & front depth-of-field)
+  for (let i = 0; i < heroParticles.length; i++) {
+    const p = heroParticles[i];
+    p.angle += p.speed + swirlImpulse * (p.layer === 'front' ? 0.042 : 0.03);
+    p.rot += p.vrot + swirlImpulse * 0.05;
+
+    const x = cx + Math.cos(p.angle) * (stageW * p.rxFactor);
+    const y = cy + Math.sin(p.angle) * (stageH * p.ryFactor) + Math.sin(t * 1.35 + p.bobPhase) * p.bobAmp;
+    const targetCtx = p.layer === 'front' ? heroFrontCtx : heroBackCtx;
+
+    targetCtx.save();
+    targetCtx.globalAlpha = p.alpha;
+    targetCtx.translate(x, y);
+    targetCtx.rotate(p.rot);
+
+    if (p.kind === 'bean' && beanReady) {
+      const sprite = p.layer === 'front' && blurBeanCanvas ? blurBeanCanvas : beanImg;
+      targetCtx.drawImage(sprite, -p.size * 0.5, -p.size * 0.56, p.size, p.size * 1.12);
+    } else {
+      drawFlavorPiece(targetCtx, p, activeHeroTheme);
+    }
+    targetCtx.restore();
   }
 }
 
@@ -2404,9 +2752,11 @@ function renderBeans() {
     rafId = null;
     return;
   }
+  animTime += 0.016;
+  swirlImpulse *= 0.91;
+
   ctx.clearRect(0, 0, vw, vh);
   if (beanImg.complete && beanImg.naturalWidth) {
-    swirlImpulse *= 0.92;
     const cx = vw * 0.5;
     const cy = vh * 0.5;
     for (let i = 0; i < beans.length; i++) {
@@ -2419,8 +2769,8 @@ function renderBeans() {
         const dx = b.x - cx;
         const dy = b.y - cy;
         const dist = Math.hypot(dx, dy) || 1;
-        b.x += (-dy / dist) * 5 * swirlImpulse * b.depth;
-        b.y += (dx / dist) * 5 * swirlImpulse * b.depth;
+        b.x += (-dy / dist) * 4.5 * swirlImpulse * b.depth;
+        b.y += (dx / dist) * 4.5 * swirlImpulse * b.depth;
       }
 
       const m = 60;
@@ -2437,6 +2787,8 @@ function renderBeans() {
       ctx.restore();
     }
   }
+
+  renderHeroStage(animTime);
   rafId = requestAnimationFrame(renderBeans);
 }
 
@@ -2455,7 +2807,11 @@ function resumeCanvas() {
 
 resizeCanvas();
 initBeans();
-resumeCanvas();
+if (prefersReduced) {
+  renderHeroStage(0.8);
+} else {
+  resumeCanvas();
+}
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pauseCanvas();
@@ -2469,6 +2825,7 @@ window.addEventListener('resize', () => {
     resizeCanvas();
     initBeans();
     layoutOrbitCups(0);
+    if (prefersReduced) renderHeroStage(animTime);
   }, 180);
 });
 
@@ -2595,6 +2952,7 @@ function updateHeroCopyAndControls(skipAnim = true) {
   orbitIndex = ((orbitIndex % N) + N) % N;
   const drink = state.drinks[orbitIndex];
   activeDrinkId = drink.id;
+  applyHeroDrinkTheme(drink);
 
   if (orbitActiveName) orbitActiveName.textContent = drink.name;
   if (orbitActivePrice) orbitActivePrice.textContent = `${Number(drink.price || 0)} ج.م`;
@@ -4179,6 +4537,7 @@ function renderAdminSettingsTab(container) {
 
 // Initial boot
 renderStorefront(true);
+requestAnimationFrame(() => resizeCanvas());
 checkAdminHash();
 initFirebase();
 
