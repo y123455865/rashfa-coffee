@@ -229,17 +229,15 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 ===================================================================== */
 .section {
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 96px clamp(14px, 4.5vw, 56px) 64px;
+  padding: 58px clamp(14px, 4.5vw, 56px) 52px;
   z-index: 2;
 }
 
 .contact-section {
-  min-height: auto;
-  padding-top: 72px;
-  padding-bottom: 84px;
+  padding-top: 38px;
+  padding-bottom: 62px;
 }
 
 .section-container { width: 100%; max-width: 1200px; margin: 0 auto; position: relative; z-index: 4; }
@@ -351,7 +349,7 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 /* =====================================================================
    ACT 1: HERO SECTION
 ===================================================================== */
-.hero-section { padding-top: 90px; padding-bottom: 54px; overflow: hidden; }
+.hero-section { min-height: 100vh; padding-top: 90px; padding-bottom: 54px; overflow: hidden; }
 
 .hero-container {
   width: 100%;
@@ -382,22 +380,23 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   transition: opacity 0.25s ease, transform 0.32s var(--ease);
 }
 
-.hero-cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hero-cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
 .hero-thumbs {
-  margin-top: clamp(24px, 3.8vw, 38px);
+  margin-top: clamp(22px, 3.4vw, 34px);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-  max-width: 560px;
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 520px;
+  gap: 9px;
 }
 
 .thumb-card {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 8px 5px 7px;
+  padding: 9px 8px 8px;
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(19, 73, 52, 0.88) 0%, rgba(10, 44, 31, 0.94) 100%);
   border: 1.5px solid var(--border-subtle);
@@ -406,8 +405,16 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   transition: transform 0.22s var(--ease), border-color 0.2s ease, background 0.2s ease;
 }
 
-.thumb-card img { height: 48px; width: auto; object-fit: contain; pointer-events: none; }
-.thumb-name { font-size: 0.7rem; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.thumb-card img { height: 46px; width: auto; object-fit: contain; pointer-events: none; }
+.thumb-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.28;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
 .thumb-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.38); }
 .thumb-card.active {
   border-color: rgba(122, 236, 185, 0.9);
@@ -645,14 +652,14 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 }
 
 /* =====================================================================
-   ACT 2: SIGNATURE CREATIONS
+   ACT 2: SIGNATURE CREATIONS (3×2 BALANCED GRID)
 ===================================================================== */
-.menu-section { padding-bottom: 84px; }
+.menu-section { padding-top: 52px; padding-bottom: 48px; }
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 20px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
 }
 
 .drink-card {
@@ -806,26 +813,26 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 /* =====================================================================
    ACT 3: RASHFA SPECIAL OFFERS (COHESIVE COLD COFFEE FLOATING PROPS)
 ===================================================================== */
-.offers-section { overflow: hidden; padding-bottom: 84px; }
+.offers-section { overflow: hidden; padding-top: 40px; padding-bottom: 54px; }
 .offers-props { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .floating-prop { position: absolute; will-change: transform; opacity: 0.85; }
 
 .fp-cup-left {
-  width: clamp(82px, 9.5vw, 136px);
-  top: 9%;
-  left: 3%;
+  width: clamp(78px, 8.8vw, 126px);
+  top: 12%;
+  left: clamp(32px, 6.5vw, 96px);
   animation: cupOrbitA 6.4s ease-in-out infinite;
 }
 .fp-bean-right {
   width: clamp(54px, 6vw, 76px);
   top: 16%;
-  right: 4%;
+  right: clamp(24px, 5vw, 72px);
   animation: beanA 6.2s ease-in-out infinite;
 }
 .fp-bean-bottom {
   width: clamp(60px, 6.5vw, 84px);
   bottom: 7%;
-  right: 6%;
+  right: clamp(32px, 6.5vw, 88px);
   animation: beanB 6.8s ease-in-out infinite;
 }
 
@@ -923,7 +930,7 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 
 .contact-info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
 }
 
@@ -950,14 +957,14 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 }
 
 .contact-item-title { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
-.contact-item-value { font-size: 0.96rem; font-weight: 700; color: #fff; line-height: 1.45; }
+.contact-item-value { font-size: 0.95rem; font-weight: 700; color: #fff; line-height: 1.5; }
 .contact-map-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   margin-top: 7px;
   color: var(--gold-soft);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -965,21 +972,40 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 
 .contact-actions-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-top: 18px;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
 }
 
-.contact-cta-group { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
 
-.social-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.social-links-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.social-links-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.social-links { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
 .social-btn {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(4, 24, 16, 0.72);
@@ -1007,7 +1033,12 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   z-index: 4;
   border-top: 1px solid var(--border-subtle);
   background: rgba(3, 21, 14, 0.96);
-  padding: 22px clamp(16px, 5vw, 56px) 96px;
+  padding: 24px clamp(16px, 5vw, 56px) 44px;
+  transition: padding-bottom 0.25s ease;
+}
+
+body.has-floating-cart .site-footer {
+  padding-bottom: 118px;
 }
 
 .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -1400,45 +1431,40 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
 .status-done { background: rgba(255, 255, 255, 0.16); color: #d8eee4; }
 
 .empty-box { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 0.94rem; }
+.req-star { color: var(--gold-soft); font-weight: 900; margin-inline-start: 2px; }
+.opt-tag { color: var(--text-muted); font-weight: 600; font-size: 0.76rem; margin-inline-start: 4px; }
 
 /* =====================================================================
-   DYNAMIC TOAST (AUTOMATICALLY LIFTS ABOVE FLOATING CART BAR — ZERO OVERLAP!)
+   FIXED TOP-LEFT TOAST (CLEAR OF ADD-TO-CART BUTTONS & FLOATING CART BAR)
 ===================================================================== */
 .toast {
   position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translate(-50%, 110px);
+  top: 78px;
+  left: 22px;
+  transform: translateY(-18px);
   z-index: 320;
-  padding: 11px 22px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
-  background: #0d4530;
-  border: 1px solid rgba(112, 232, 179, 0.55);
+  background: rgba(11, 64, 44, 0.96);
+  border: 1px solid rgba(112, 232, 179, 0.58);
   color: #fff;
   font-weight: 700;
-  font-size: 0.88rem;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-  transition: transform 0.3s var(--ease), opacity 0.25s ease, bottom 0.25s var(--ease);
+  font-size: 0.85rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+  transition: transform 0.28s var(--ease), opacity 0.24s ease;
   opacity: 0;
   pointer-events: none;
-  max-width: min(440px, calc(100vw - 28px));
+  max-width: min(400px, calc(100vw - 28px));
   text-align: center;
 }
 
-.toast.above-cart {
-  bottom: 92px;
-}
-
-.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast.show { transform: translateY(0); opacity: 1; }
 
 /* =====================================================================
    RESPONSIVE POLISH (360px - 430px PHONES & TABLETS)
 ===================================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 960px) {
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 1024px) {
   .two-col-layout { grid-template-columns: 1fr; }
   .admin-stats { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1454,9 +1480,18 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   .orbit-cup-img { height: 264px; }
   .hero-subtitle { margin-inline: auto; }
   .hero-cta-row { justify-content: center; }
-  .hero-thumbs { margin-inline: auto; max-width: 440px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-  .fp-cup-left { opacity: 0.22; width: 78px; }
-  .fp-bean-right, .fp-bean-bottom { opacity: 0.32; width: 48px; }
+  .hero-thumbs { margin-inline: auto; max-width: 460px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .fp-cup-left { opacity: 0.18; width: 66px; left: 18px; }
+  .fp-bean-right, .fp-bean-bottom { opacity: 0.28; width: 46px; }
+}
+
+@media (max-width: 600px) {
+  .toast {
+    top: 72px;
+    left: 50%;
+    transform: translate(-50%, -18px);
+  }
+  .toast.show { transform: translate(-50%, 0); }
 }
 
 @media (max-width: 560px) {
@@ -1465,16 +1500,15 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   .orbit-status { min-width: 126px; gap: 6px; }
   .orbit-pill-name { font-size: 0.8rem; }
   .orbit-pill-price { font-size: 0.74rem; padding: 2px 7px; }
+  .thumb-card { padding: 8px 5px 7px; }
   .thumb-card img { height: 40px; }
-  .thumb-name { font-size: 0.67rem; white-space: normal; line-height: 1.2; text-align: center; }
+  .thumb-name { font-size: 0.71rem; line-height: 1.24; }
   .order-item-row { grid-template-columns: 44px minmax(0, 1fr); }
   .order-item-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-  .contact-actions-row { flex-direction: column; align-items: stretch; }
-  .contact-cta-group { flex-direction: column; }
+  .contact-cta-group { flex-direction: column; align-items: stretch; }
   .contact-cta-group .btn { width: 100%; }
-  .social-links { justify-content: center; }
   .floating-cart-inner { padding: 8px 13px; font-size: 0.82rem; }
-  .toast.above-cart { bottom: 84px; }
+  body.has-floating-cart .site-footer { padding-bottom: 110px; }
 }
 
 @media (max-width: 390px) {
@@ -1486,6 +1520,7 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
   .orbit-controls { gap: 6px; padding: 3px 5px; }
   .orbit-arrow { width: 26px; height: 26px; }
   .btn { padding: 8px 15px; font-size: 0.82rem; }
+  .thumb-name { font-size: 0.67rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1668,7 +1703,7 @@ img { max-width: 100%; display: block; user-select: none; -webkit-user-drag: non
             <p>مراجعة مشروباتك وتأكيد الطلب مباشرة عبر واتساب</p>
           </div>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="backFromOrderBtn">← العودة للمتجر</button>
+        <button type="button" class="btn btn-outline btn-sm" id="backFromOrderBtn">→ العودة للمتجر</button>
       </div>
     </header>
 
@@ -1767,8 +1802,9 @@ const DEFAULT_STATE = {
     heroLine1: 'متعة خالصة',
     heroLine2: 'في كل رشفة',
     heroSubtitle: 'قهوة باردة محضّرة يدوياً بإتقان يومي.',
-    storeAddress: 'القاهرة — فرع رشفة للقهوة المختصة',
-    mapsUrl: '',
+    deliveryFee: 0,
+    storeAddress: 'القاهرة — المعادي، شارع 9، فرع رشفة للقهوة المختصة',
+    mapsUrl: 'https://maps.google.com/?q=Maadi+Street+9+Cairo',
     workingHours: 'يومياً من 8:00 صباحاً حتى 1:00 بعد منتصف الليل',
     instagram: '',
     facebook: '',
@@ -1993,8 +2029,6 @@ function getOfferById(id) {
 }
 
 function showToast(msg) {
-  const hasFloatingCart = currentView === 'store' && !floatingCartBar.hidden;
-  toastEl.classList.toggle('above-cart', hasFloatingCart);
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
@@ -2297,8 +2331,18 @@ function switchView(view) {
   adminLoginPage.hidden = view !== 'admin-login';
   adminPage.hidden = view !== 'admin';
 
+  document.body.classList.toggle('has-floating-cart', view === 'store' && !floatingCartBar.hidden);
+
   if (view === 'store') {
-    requestAnimationFrame(() => window.scrollTo(0, savedStoreScrollY));
+    requestAnimationFrame(() => {
+      window.scrollTo(0, savedStoreScrollY);
+      resizeCanvas();
+      layoutOrbitCups(0);
+      if (typeof updateActiveNavLink === 'function') updateActiveNavLink();
+    });
+    setTimeout(() => {
+      if (currentView === 'store' && typeof updateActiveNavLink === 'function') updateActiveNavLink();
+    }, 90);
     resumeCanvas();
   } else {
     window.scrollTo(0, 0);
@@ -2829,15 +2873,55 @@ window.addEventListener('resize', () => {
   }, 180);
 });
 
+const SECTION_IDS = ['hero', 'menu', 'offers', 'contact'];
+let scrollSpyTicking = false;
+
+function setSingleActiveNav(sectionId) {
+  navLinks.forEach((a) => {
+    a.classList.toggle('active', a.dataset.section === sectionId);
+  });
+}
+
+function updateActiveNavLink() {
+  if (currentView !== 'store') return;
+  const scrollY = window.scrollY;
+  navbar.classList.toggle('scrolled', scrollY > 24);
+
+  const docBottom = scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+  let activeId = 'hero';
+
+  if (docBottom) {
+    activeId = 'contact';
+  } else {
+    const probeY = scrollY + Math.min(200, window.innerHeight * 0.28);
+    for (let i = 0; i < SECTION_IDS.length; i++) {
+      const el = document.getElementById(SECTION_IDS[i]);
+      if (el && el.offsetTop <= probeY) {
+        activeId = SECTION_IDS[i];
+      }
+    }
+  }
+  setSingleActiveNav(activeId);
+}
+
 window.addEventListener(
   'scroll',
   () => {
-    if (currentView === 'store') {
-      navbar.classList.toggle('scrolled', window.scrollY > 24);
-    }
+    if (currentView !== 'store' || scrollSpyTicking) return;
+    scrollSpyTicking = true;
+    requestAnimationFrame(() => {
+      scrollSpyTicking = false;
+      updateActiveNavLink();
+    });
   },
   { passive: true }
 );
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    if (link.dataset.section) setSingleActiveNav(link.dataset.section);
+  });
+});
 
 const revealObs = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in-view')),
@@ -2845,19 +2929,7 @@ const revealObs = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal-up').forEach((el) => revealObs.observe(el));
 
-const sectionObs = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      navLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === e.target.id));
-    });
-  },
-  { threshold: 0.35 }
-);
-['hero', 'menu', 'offers', 'contact'].forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) sectionObs.observe(el);
-});
+updateActiveNavLink();
 
 // =====================================================================
 // 4. STOREFRONT RENDERING (3D CIRCULAR CUP ORBIT + MENU + OFFERS + CONTACT)
@@ -3051,7 +3123,7 @@ function renderStorefront(skipHeroAnim = true) {
 
   // 2) Menu Grid with Loading Skeletons & Clean Product Cards
   if (loadState.drinksLoading) {
-    menuGrid.innerHTML = Array.from({ length: 4 }, () => '<div class="skeleton-card" aria-hidden="true"></div>').join('');
+    menuGrid.innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-card" aria-hidden="true"></div>').join('');
   } else if (loadState.errorMsg && !state.drinks.length) {
     menuGrid.innerHTML = `
       <div class="state-card">
@@ -3139,7 +3211,7 @@ function renderStorefront(skipHeroAnim = true) {
       .join('');
   }
 
-  // 4) Act 4: Trust & Contact Section (#contact — auto-hides empty fields!)
+  // 4) Act 4: Trust & Contact Section (#contact)
   renderContactSection();
   updateCartIndicators(false);
 }
@@ -3149,7 +3221,8 @@ function renderContactSection() {
   const waNum = String(s.whatsappNumber || '').trim();
   const phoneNum = String(s.phoneNumber || '').trim();
   const addr = String(s.storeAddress || '').trim();
-  const mapsUrl = sanitizeHttpUrl(s.mapsUrl);
+  const explicitMapsUrl = sanitizeHttpUrl(s.mapsUrl);
+  const mapsUrl = explicitMapsUrl || (addr ? `https://maps.google.com/?q=${encodeURIComponent(addr)}` : '');
   const hours = String(s.workingHours || '').trim();
   const ig = sanitizeHttpUrl(s.instagram);
   const fb = sanitizeHttpUrl(s.facebook);
@@ -3163,7 +3236,7 @@ function renderContactSection() {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         </div>
         <div>
-          <div class="contact-item-title">موقع الفرع</div>
+          <div class="contact-item-title">العنوان التفصيلي (المنطقة / الشارع)</div>
           ${addr ? `<div class="contact-item-value">${escapeHtml(addr)}</div>` : ''}
           ${mapsUrl ? `<a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="contact-map-link">فتح الموقع على خرائط Google ↗</a>` : ''}
         </div>
@@ -3190,7 +3263,7 @@ function renderContactSection() {
     const waPhone = formatWhatsAppPhone(waNum);
     ctaBtns.push(`
       <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Z"/></svg>
         <span>تواصل عبر واتساب (${escapeHtml(waNum)})</span>
       </a>
     `);
@@ -3199,7 +3272,7 @@ function renderContactSection() {
     const telHref = phoneNum.replace(/[^\d+]/g, '');
     ctaBtns.push(`
       <a href="tel:${escapeHtml(telHref)}" class="btn btn-outline">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>اتصال مباشر (${escapeHtml(phoneNum)})</span>
       </a>
     `);
@@ -3220,7 +3293,14 @@ function renderContactSection() {
     ${infoItems.length ? `<div class="contact-info-grid">${infoItems.join('')}</div>` : ''}
     <div class="contact-actions-row">
       <div class="contact-cta-group">${ctaBtns.join('')}</div>
-      ${socials.length ? `<div class="social-links">${socials.join('')}</div>` : ''}
+      ${
+        socials.length
+          ? `<div class="social-links-wrap">
+               <span class="social-links-label">تابعنا على منصات التواصل</span>
+               <div class="social-links">${socials.join('')}</div>
+             </div>`
+          : ''
+      }
     </div>
   `;
 }
@@ -3457,7 +3537,8 @@ function calculateTotals() {
   }
 
   const totalDiscount = autoOfferDiscount + couponDiscount;
-  const finalTotal = Math.max(0, subtotal - totalDiscount);
+  const deliveryFee = totalCount > 0 ? Math.max(0, Number(state.settings.deliveryFee || 0)) : 0;
+  const finalTotal = Math.max(0, subtotal - totalDiscount) + deliveryFee;
 
   return {
     totalCount,
@@ -3466,6 +3547,7 @@ function calculateTotals() {
     discountedDrinkCount,
     couponDiscount,
     discount: totalDiscount,
+    deliveryFee,
     finalTotal,
     coupon,
   };
@@ -3480,6 +3562,7 @@ function updateCartIndicators(animateBar = false) {
   fcCount.textContent = String(totalCount);
   fcTotal.textContent = `${finalTotal} ج.م`;
   floatingCartBar.hidden = totalCount === 0;
+  document.body.classList.toggle('has-floating-cart', currentView === 'store' && totalCount > 0);
 
   if (autoOfferDiscount > 0) {
     fcSubHint.hidden = false;
@@ -3652,10 +3735,13 @@ function renderOrderPage() {
 
       <div class="panel-box">
         <h3 class="panel-title" style="margin-bottom:14px;">بيانات التوصيل وملخص الحساب</h3>
-        <form class="stack-form" id="orderCheckoutForm">
-          <div class="promo-row">
-            <input type="text" id="promoCodeInput" class="field-input" value="${escapeHtml(appliedCouponCode)}" placeholder="أدخل رمز الخصم إن وجد" />
-            <button type="button" class="btn btn-gold btn-sm" id="applyPromoBtn">تطبيق</button>
+        <form class="stack-form" id="orderCheckoutForm" novalidate>
+          <div class="field-label">
+            <label for="promoCodeInput">رمز الخصم <span class="opt-tag">(اختياري — أدخل الكود للحصول على خصم إضافي)</span></label>
+            <div class="promo-row">
+              <input type="text" id="promoCodeInput" class="field-input" value="${escapeHtml(appliedCouponCode)}" placeholder="مثال: RASHFA10" />
+              <button type="button" class="btn btn-gold btn-sm" id="applyPromoBtn">تطبيق</button>
+            </div>
           </div>
           ${
             totals.coupon
@@ -3666,22 +3752,22 @@ function renderOrderPage() {
               : ''
           }
 
-          <label class="field-label">الاسم الكامل *
+          <label class="field-label"><span>الاسم الكامل <span class="req-star" aria-hidden="true">*</span></span>
             <input type="text" id="customerName" class="field-input" placeholder="أدخل اسمك الكامل" required />
           </label>
-          <div class="grid-2">
-            <label class="field-label">رقم الهاتف
-              <input type="tel" id="customerPhone" class="field-input" placeholder="01xxxxxxxxx" />
-            </label>
-            <label class="field-label">العنوان أو ملاحظات
-              <input type="text" id="customerAddress" class="field-input" placeholder="العنوان أو الاستلام من الفرع" />
-            </label>
-          </div>
+          <label class="field-label"><span>رقم الهاتف <span class="req-star" aria-hidden="true">*</span></span>
+            <input type="tel" id="customerPhone" class="field-input" placeholder="01xxxxxxxxx" required />
+          </label>
+          <label class="field-label"><span>العنوان أو ملاحظات <span class="opt-tag">(اختياري — اتركه فارغاً للاستلام من الفرع)</span></span>
+            <input type="text" id="customerAddress" class="field-input" placeholder="المنطقة، الشارع، رقم العمارة أو أي ملاحظات إضافية" />
+          </label>
+          <div class="error-msg" id="checkoutFormError" hidden></div>
 
           <div style="padding-top:10px;border-top:1px solid var(--border-subtle);">
             <div class="summary-line"><span>المجموع قبل الخصم</span><strong>${totals.subtotal} ج.م</strong></div>
             ${totals.autoOfferDiscount > 0 ? `<div class="summary-line" style="color:#8af5c4;"><span>خصم العرض التلقائي (الثالث بنصف السعر)</span><strong>-${totals.autoOfferDiscount} ج.م</strong></div>` : ''}
             ${totals.couponDiscount > 0 ? `<div class="summary-line" style="color:#8af5c4;"><span>خصم الرمز (${escapeHtml(totals.coupon.code)})</span><strong>-${totals.couponDiscount} ج.م</strong></div>` : ''}
+            <div class="summary-line"><span>التوصيل</span><strong style="color:${totals.deliveryFee === 0 ? '#8af5c4' : '#fff'};">${totals.deliveryFee === 0 ? 'مجاني' : `${totals.deliveryFee} ج.م`}</strong></div>
             <div class="summary-total"><span>الإجمالي النهائي</span><strong style="color:var(--gold-soft);">${totals.finalTotal} ج.م</strong></div>
           </div>
 
@@ -3730,10 +3816,29 @@ function renderOrderPage() {
 
   document.getElementById('orderCheckoutForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const errBox = document.getElementById('checkoutFormError');
     const custName = document.getElementById('customerName').value.trim();
     const custPhone = document.getElementById('customerPhone').value.trim();
     const custAddr = document.getElementById('customerAddress').value.trim();
-    if (!custName) return;
+
+    if (errBox) errBox.hidden = true;
+    if (!custName) {
+      if (errBox) {
+        errBox.textContent = 'يرجى إدخال الاسم الكامل لإتمام الطلب.';
+        errBox.hidden = false;
+      }
+      document.getElementById('customerName')?.focus();
+      return;
+    }
+    const phoneDigits = custPhone.replace(/\D/g, '');
+    if (phoneDigits.length < 8) {
+      if (errBox) {
+        errBox.textContent = 'يرجى إدخال رقم هاتف صحيح للتواصل وتأكيد الطلب.';
+        errBox.hidden = false;
+      }
+      document.getElementById('customerPhone')?.focus();
+      return;
+    }
 
     const finalTotals = calculateTotals();
     const orderId = 'RS-' + String(Math.floor(1000 + Math.random() * 9000));
@@ -3759,8 +3864,8 @@ function renderOrderPage() {
       '──────────────────',
       '👤 *بيانات العميل*',
       `▪️ الاسم: ${custName}`,
-      custPhone ? `▪️ الهاتف: ${custPhone}` : null,
-      custAddr ? `▪️ العنوان: ${custAddr}` : null,
+      `▪️ الهاتف: ${custPhone}`,
+      custAddr ? `▪️ العنوان: ${custAddr}` : '▪️ الاستلام: من الفرع',
       '',
       '🛍️ *الأصناف المطلوبة*',
       ...itemsList.map((it) => `▫️ ${it.name}\n   الكمية: (${it.qty}) ⟵ ${it.lineTotal} ج.م`),
@@ -3770,6 +3875,7 @@ function renderOrderPage() {
       finalTotals.discount > 0 ? `▪️ المجموع قبل الخصم: ${finalTotals.subtotal} ج.م` : null,
       finalTotals.autoOfferDiscount > 0 ? `▪️ خصم العرض التلقائي (الثالث بنصف السعر): -${finalTotals.autoOfferDiscount} ج.م` : null,
       finalTotals.couponDiscount > 0 && finalTotals.coupon ? `▪️ رمز الخصم: \`${finalTotals.coupon.code}\` (-${finalTotals.couponDiscount} ج.م)` : null,
+      `▪️ التوصيل: ${finalTotals.deliveryFee === 0 ? 'مجاني' : `${finalTotals.deliveryFee} ج.م`}`,
       `✨ *الإجمالي النهائي: ${finalTotals.finalTotal} ج.م*`,
       '┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄',
       '🤍 شكراً لاختيارك رشفة!',
@@ -3782,7 +3888,7 @@ function renderOrderPage() {
     const orderDoc = {
       orderId,
       customer: custName,
-      phone: custPhone || 'غير مسجل',
+      phone: custPhone,
       address: custAddr || 'الاستلام من الفرع',
       items: itemsList,
       subtotal: finalTotals.subtotal,
@@ -3790,7 +3896,7 @@ function renderOrderPage() {
       couponDiscount: finalTotals.couponDiscount,
       discount: finalTotals.discount,
       couponCode: finalTotals.couponDiscount > 0 && finalTotals.coupon ? finalTotals.coupon.code : '',
-      total: finalTotals.finalTotal,
+      total: Math.min(finalTotals.subtotal, finalTotals.finalTotal),
       status: 'جديد',
       createdAt: new Date().toLocaleString('ar-EG'),
       createdAtMs: Date.now(),
@@ -4462,17 +4568,22 @@ function renderAdminSettingsTab(container) {
         </div>
 
         <div class="grid-2">
-          <label class="field-label">عنوان الفرع (اتركه فارغاً لإخفائه)
-            <input type="text" id="setAddress" class="field-input" value="${escapeHtml(s.storeAddress || '')}" placeholder="مثال: القاهرة — الزمالك" />
+          <label class="field-label">العنوان التفصيلي (المنطقة / الشارع)
+            <input type="text" id="setAddress" class="field-input" value="${escapeHtml(s.storeAddress || '')}" placeholder="مثال: القاهرة — المعادي، شارع 9" />
           </label>
           <label class="field-label">رابط خريطة Google Maps (اختياري)
             <input type="url" id="setMapsUrl" class="field-input" value="${escapeHtml(s.mapsUrl || '')}" placeholder="https://maps.google.com/..." />
           </label>
         </div>
 
-        <label class="field-label">مواعيد العمل (اتركها فارغة لإخفائها)
-          <input type="text" id="setHours" class="field-input" value="${escapeHtml(s.workingHours || '')}" placeholder="يومياً من 8 صباحاً حتى 1 منتصف الليل" />
-        </label>
+        <div class="grid-2">
+          <label class="field-label">مواعيد العمل (اتركها فارغة لإخفائها)
+            <input type="text" id="setHours" class="field-input" value="${escapeHtml(s.workingHours || '')}" placeholder="يومياً من 8 صباحاً حتى 1 منتصف الليل" />
+          </label>
+          <label class="field-label">رسوم التوصيل (ج.م — 0 للتوصيل المجاني)
+            <input type="number" id="setDeliveryFee" class="field-input" value="${Number(s.deliveryFee || 0)}" min="0" max="10000" placeholder="0" />
+          </label>
+        </div>
 
         <div class="grid-2">
           <label class="field-label">رابط إنستجرام (اختياري)
@@ -4505,6 +4616,7 @@ function renderAdminSettingsTab(container) {
       heroSubtitle: document.getElementById('setHeroSub').value.trim(),
       whatsappNumber: document.getElementById('setWaNum').value.trim() || '01205601285',
       phoneNumber: document.getElementById('setPhoneNum').value.trim(),
+      deliveryFee: Math.max(0, Number(document.getElementById('setDeliveryFee').value) || 0),
       storeAddress: document.getElementById('setAddress').value.trim(),
       mapsUrl: document.getElementById('setMapsUrl').value.trim(),
       workingHours: document.getElementById('setHours').value.trim(),
